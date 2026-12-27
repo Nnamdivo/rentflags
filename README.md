@@ -2,7 +2,7 @@
 
 Paste in a rental listing or a landlord's message and see common scam warning signs, with the reason each one matters. Made with students in mind.
 
-Plain Python 3.9+, no dependencies, and nothing you check leaves your computer.
+Plain Python 3.11+, no dependencies, and nothing you check leaves your computer.
 
 ## Try it
 
