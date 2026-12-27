@@ -1,23 +1,38 @@
 """Command line: python -m rentflags listing.txt (or pipe text in)."""
+import argparse
+import json
 import sys
 
 from . import check
 
 
 def main():
-    if len(sys.argv) > 2 or sys.argv[1:] in (["-h"], ["--help"]):
-        print("Usage: python -m rentflags [listing.txt]")
-        return
-    if len(sys.argv) == 2:
+    parser = argparse.ArgumentParser(prog="python -m rentflags")
+    parser.add_argument("listing", nargs="?", help="UTF-8 listing file (default: stdin)")
+    parser.add_argument("--json", action="store_true", help="print a JSON array of warnings")
+    args = parser.parse_args()
+    if args.listing:
         try:
-            with open(sys.argv[1], encoding="utf-8") as file:
+            with open(args.listing, encoding="utf-8") as file:
                 text = file.read()
         except OSError as error:
-            sys.exit(f"Could not read {sys.argv[1]}: {error.strerror}")
+            sys.exit(f"Could not read {args.listing}: {error.strerror}")
     else:
         text = sys.stdin.read()
 
     flags = check(text)
+    if args.json:
+        print(json.dumps([
+            {
+                "id": flag.rule.id,
+                "title": flag.rule.title,
+                "severity": flag.rule.severity,
+                "matched": flag.matched,
+                "why": flag.rule.why,
+            }
+            for flag in flags
+        ]))
+        return
     if not flags:
         print("No known warning signs found. That does not prove the listing is safe.")
         return

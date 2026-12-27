@@ -12,6 +12,11 @@ Run this from the project folder:
 python -m rentflags examples/suspicious.txt
 ```
 
+For scripts, run `python -m rentflags --json examples/suspicious.txt` or pipe
+text into `python -m rentflags --json`. Each object in the array contains
+`id`, `title`, `severity`, `matched` and `why`, most serious first.
+An empty array means no rule matched. It does not prove the listing is safe.
+
 Or use it in code:
 
 ```python
